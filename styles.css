@@ -1,0 +1,57 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+#container{
+    background-color:burlywood;
+    width: 100vw;
+    height: 100vh;
+    display: grid;
+    grid-template-rows:15vh 70vh 15vh;
+    grid-template-columns:80vw 20vw;
+    grid-template-areas:
+    "hd hd"
+    "mn sd"
+    "ft ft"
+    ;
+}
+#hd{
+    background-color: rgb(231, 56, 164);
+    grid-area:hd;
+    display: flex;
+
+}
+#mn{
+    background-color:rgb(133, 134, 134);
+    grid-area:mn;
+
+}
+#sd{
+    background-color: rgb(200, 216, 219);
+    grid-area:sd;
+
+}
+#ft{
+    background-color: rgb(225, 65, 164);
+    grid-area:ft;
+
+}
+.hd__sect{
+    border:1px solid #000;
+    display:flex;
+    align-items: center;
+    justify-content: center;
+
+}
+#hd__sect1 {
+    flex:2;
+
+}
+#hd__sect2 {
+    flex:6;
+
+}
+#hd__sect3 {
+    flex: 4;
+
+}
