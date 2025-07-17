@@ -1,0 +1,184 @@
+:root{
+    --pcolor:#ff274b;
+    --seccolor:#f7bcf7;
+    --licolor:#ffffff;
+    --color1:#171a1c;
+    --color2:#22282a;
+    --paddingcolor:#22282a;
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    
+}
+html{
+    font-family:'josefin',sans-serif ;
+    font-size: 16px;
+    color: var(--licolor);
+
+}
+.Home{
+    width: 100%;
+    height: 100vh;
+    background-color: black;
+    display: flex;
+    flex-direction: column;
+}
+h2{
+    font-size: 2.2rem;
+    letter-spacing: 0.12rem;
+    padding-left: 10px;
+    cursor: pointer;
+}
+nav{
+    padding-top: 2.8rem;
+    padding-left: var(--paddingcolor);
+    padding-right:var(--paddingcolor);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+nav ul li{
+    list-style-type: none;
+    display: inline-block;
+    margin: 0.8rem 1.5rem;
+}
+nav ul li a{
+    color: var(--licolor);
+    text-decoration: none;
+    text-transform: capitalize;
+}
+nav ul li a:hover{
+    color: var(--pcolor);
+
+}
+.button{
+    background-color: var(--pcolor);
+    color: var(--licolor);
+    text-decoration: none;
+    font-weight:bold;
+    padding: 0.81rem 1.87rem;
+    border-radius: 30px;
+}
+.button:hover{
+    background-color: transparent;
+}
+.content{
+    flex-grow: 1;
+    padding:0 var(--paddingcolor);
+    display: flex;
+    align-items: center;
+    justify-content:space-between ;
+
+}
+.text{
+    position: relative;
+    bottom: 70px;
+    padding-left: 30px;
+}
+h1{
+    font-size: 4.65rem;
+    margin: 1.7rem 0;
+}
+h3{
+    font-size: 1.5rem;
+}
+h4{
+    font-size: 1.25rem;
+    letter-spacing: 0.12rem;
+}
+.social{
+    position: relative;
+    top: 20px;
+    padding-left: 50px;
+
+}
+.social img{
+    margin-right: 1rem;
+    width: 2rem;
+
+}
+.social img:hover{
+    transform: scale(1.2);
+}
+.pic{
+    width:45%;
+
+}
+@media (max-width: 768px) {
+  nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+  }
+
+  nav h2 {
+    font-size: 1.5rem;
+  }
+
+  nav ul {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0;
+    margin: 0;
+  }
+
+  nav ul li {
+    margin: 0;
+  }
+
+  nav ul li a {
+    font-size: 0.9rem;
+  }
+
+  .button {
+    font-size: 0.8rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .text {
+    padding: 0;
+    bottom: 0;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  h3, h4 {
+    font-size: 1.1rem;
+  }
+
+  .social {
+    margin-top: 1rem;
+    padding-left: 0;
+  }
+
+  .social img {
+    margin: 0 10px;
+  }
+
+  .pic {
+    width: 80%;
+    margin-top: 20px;
+  }
+
+  .pic img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+}
