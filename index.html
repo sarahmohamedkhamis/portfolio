@@ -3,43 +3,159 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>proto</title>
+    <title>Sarah Mohamed | Frontend Developer</title>
+    <meta name="description" content="Portfolio of Sarah Mohamed, a frontend developer and networking student.">
+    <link rel="icon" href="images/pic.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <section class="Home">
-        <nav>
-            <h2>Sarah Mohamed</h2>
-            <ul>
-                <li><a href="#">Home</a></li>
-                <li><a href="#">Abou Me</a></li>
-                <li><a href="#">Skills</a></li>
-                <li><a href="#">Projects</a></li>
-                <li><a href="#">Contact Me</a></li>
-            </ul>
-            <a href="#" class="button">subscribe</a>
-        </nav>
 
-        <div class="content">
-            <div class="text">
-                <h4 id="p">Hello, my name is</h4>
-                <h1 id="p">Sarah </h1>
-                <h3 id="p">iam a frontend developer.</h3>
-           
+    <header class="site-header">
+        <nav class="nav container" aria-label="Main">
+            <ul id="nav-links" class="nav-links">
+                <li><a href="#about" class="active">about</a></li>
+                <li><a href="#skills">skills</a></li>
+                <li><a href="#projects">projects</a></li>
+                <li><a href="#contact">contact</a></li>
+                <li><a href="https://github.com/sarahmohamedkhamis" target="_blank" rel="noopener">repositories</a></li>
+            </ul>
+            <button class="icon-btn" id="theme-toggle" aria-label="Switch light and dark theme">
+                <i class="fa-solid fa-circle-half-stroke"></i>
+            </button>
+            <button class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- About -->
+        <section id="about" class="about">
+            <div class="about-text">
+                <h1><strong>Sarah</strong> Mohamed</h1>
+                <p class="subtitle"><span>Frontend Developer</span>. Networking Student.</p>
+
+                <p>I am a student who builds clean, responsive websites with HTML, CSS and JavaScript, and who enjoys understanding how the networks behind them work.</p>
+                <p>On the web side, I focus on simple layouts that are easy to read and comfortable on every screen size. On the networking side, I design and test enterprise networks in Cisco Packet Tracer, including VLANs, DHCP and router-on-a-stick.</p>
+                <p>I am currently studying networking fundamentals and looking for internships and junior opportunities where I can keep learning and building.</p>
 
                 <div class="social">
-                    <a href="#"><img src="images/git.png"></a>
-                    <a href="#"><img src="images/linked.png"></a>
-                    <a href="mailto:#"><img src="images/email.png"></a>
-                    <a href="tel:01100406207"><img src="images/phone.png"></a>
-                </div> 
+                    <a href="https://github.com/sarahmohamedkhamis" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/sarah-mohamed-ab59b92b4" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="mailto:saramohamedaboeldahab@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+                    <a href="tel:01100406207" aria-label="Phone"><i class="fa-solid fa-phone"></i></a>
+                </div>
             </div>
-            <div class="pic">
-                <img src="images/pic.jpg">
 
+            <div class="about-pic">
+                <img src="images/pic.jpg" alt="Portrait of Sarah Mohamed">
             </div>
-        </div>
-    </section>
+        </section>
 
+        <!-- Skills -->
+        <section id="skills" class="block">
+            <h2>Core Tools &amp; Technologies</h2>
+            <ul class="chips">
+                <li><i class="fa-brands fa-html5"></i> HTML5</li>
+                <li><i class="fa-brands fa-css3-alt"></i> CSS3</li>
+                <li><i class="fa-brands fa-js"></i> JavaScript</li>
+                <li><i class="fa-solid fa-mobile-screen"></i> Responsive Design</li>
+                <li><i class="fa-brands fa-git-alt"></i> Git &amp; GitHub</li>
+                <li><i class="fa-solid fa-network-wired"></i> Cisco Packet Tracer</li>
+                <li><i class="fa-solid fa-diagram-project"></i> VLANs</li>
+                <li><i class="fa-solid fa-server"></i> DHCP</li>
+                <li><i class="fa-solid fa-route"></i> Routing &amp; Switching</li>
+            </ul>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="block">
+            <h2>Projects</h2>
+            <div class="cards">
+                <article class="card">
+                    <h3>Enterprise Branch Network</h3>
+                    <p>A college project in Cisco Packet Tracer. One router and one switch serve three departments, each on its own VLAN, with DHCP and wireless access points.</p>
+                    <ul class="chips small">
+                        <li>Packet Tracer</li><li>VLANs</li><li>DHCP</li><li>Router-on-a-stick</li>
+                    </ul>
+                    <a class="more" href="https://www.linkedin.com/in/sarah-mohamed-ab59b92b4" target="_blank" rel="noopener">See it on LinkedIn</a>
+                </article>
+
+                <article class="card">
+                    <h3>Personal Portfolio</h3>
+                    <p>This website. A responsive single-page portfolio built with plain HTML and CSS and published with GitHub Pages.</p>
+                    <ul class="chips small">
+                        <li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li>
+                    </ul>
+                    <a class="more" href="https://github.com/sarahmohamedkhamis/portfolio" target="_blank" rel="noopener">View code</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="block">
+            <h2>Contact</h2>
+            <p class="contact-text">I'm open to internships, junior roles and collaborations. Send me a message and I'll reply as soon as I can.</p>
+            <p>
+                <a class="btn" href="mailto:saramohamedaboeldahab@gmail.com">Email me</a>
+                <a class="btn btn-outline" href="https://www.linkedin.com/in/sarah-mohamed-ab59b92b4" target="_blank" rel="noopener">LinkedIn</a>
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="footer container">
+        <p>&copy; 2026 Sarah Mohamed</p>
+    </footer>
+
+    <script>
+        const root = document.documentElement;
+        const themeBtn = document.getElementById('theme-toggle');
+
+        try {
+            const saved = localStorage.getItem('theme');
+            if (saved) root.setAttribute('data-theme', saved);
+        } catch (e) {}
+
+        themeBtn.addEventListener('click', () => {
+            const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            root.setAttribute('data-theme', next);
+            try { localStorage.setItem('theme', next); } catch (e) {}
+        });
+
+        const toggle = document.querySelector('.menu-toggle');
+        const links = document.getElementById('nav-links');
+
+        toggle.addEventListener('click', () => {
+            const open = links.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', open);
+        });
+
+        links.querySelectorAll('a').forEach(a =>
+            a.addEventListener('click', () => {
+                links.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+            })
+        );
+
+        // highlight the current section in the menu
+        const sections = document.querySelectorAll('main section');
+        const navLinks = links.querySelectorAll('a[href^="#"]');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(l =>
+                        l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id)
+                    );
+                }
+            });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        sections.forEach(s => observer.observe(s));
+    </script>
 </body>
 </html>
