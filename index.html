@@ -3,14 +3,359 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sarah Mohamed | Frontend Developer</title>
-    <meta name="description" content="Portfolio of Sarah Mohamed, a frontend developer and networking student.">
+    <title>Sarah Mohamed | Computer Engineering Student</title>
+    <meta name="description" content="Portfolio of Sarah Mohamed, a computer engineering student focused on cybersecurity, networking and Python.">
     <link rel="icon" href="images/pic.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <style>
+:root {
+    --bg: #1c1c1d;
+    --text: #e8e8e8;
+    --muted: #b4b4b4;
+    --accent: #2698ba;
+    --card: #232325;
+    --border: #333335;
+    --chip: #2a2a2d;
+    --max: 960px;
+}
+
+:root[data-theme="light"] {
+    --bg: #ffffff;
+    --text: #1f1f1f;
+    --muted: #555555;
+    --accent: #b509ac;
+    --card: #f6f6f7;
+    --border: #e2e2e4;
+    --chip: #eeeeef;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+    font-family: 'Roboto', system-ui, sans-serif;
+    font-size: 18px;
+    background: var(--bg);
+    color: var(--text);
+}
+
+body {
+    line-height: 1.7;
+    font-weight: 300;
+}
+
+img { max-width: 100%; display: block; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.container {
+    width: min(100% - 3rem, var(--max));
+    margin-inline: auto;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1.4rem;
+    min-height: 80px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    font-weight: 400;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--accent);
+}
+
+.icon-btn {
+    background: none;
+    border: 0;
+    color: var(--text);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0.3rem;
+}
+
+.icon-btn:hover { color: var(--accent); }
+.menu-toggle { display: none; }
+
+/* ---------- About ---------- */
+.about {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 3.5rem;
+    align-items: center;
+    padding-block: 4rem 3rem;
+}
+
+.about h1 {
+    font-size: clamp(2.6rem, 6vw, 3.8rem);
+    font-weight: 300;
+    line-height: 1.1;
+}
+
+.about h1 strong {
+    font-weight: 700;
+}
+
+.subtitle {
+    margin: 0.8rem 0 1.8rem;
+    font-size: 1.15rem;
+    font-weight: 400;
+}
+
+.subtitle span {
+    color: var(--accent);
+    font-weight: 300;
+}
+
+.about-text > p + p {
+    margin-top: 1.1rem;
+}
+
+.about-text p {
+    max-width: 62ch;
+}
+
+.social {
+    display: flex;
+    gap: 1.2rem;
+    margin-top: 1.8rem;
+    font-size: 1.6rem;
+}
+
+.social a { transition: color 0.2s; }
+.social a:hover { color: var(--accent); }
+
+.about-pic {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.about-pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---------- Blocks ---------- */
+.block {
+    padding-block: 2.5rem;
+}
+
+.block h2 {
+    font-size: 1.9rem;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem 1.6rem;
+}
+
+.chips li {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.chips li i {
+    margin-right: 0.45rem;
+    color: var(--muted);
+}
+
+.chips.small {
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.chips.small li {
+    font-weight: 400;
+    font-size: 0.85rem;
+    padding: 0.1rem 0.75rem;
+    border-radius: 999px;
+    background: var(--chip);
+    color: var(--muted);
+}
+
+/* ---------- Projects ---------- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.card h3 {
+    font-size: 1.3rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.more {
+    margin-top: auto;
+    color: var(--accent);
+    font-weight: 500;
+}
+
+.more:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Contact ---------- */
+.contact-text {
+    max-width: 56ch;
+    margin-bottom: 1.5rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.6rem 1.6rem;
+    border: 2px solid var(--accent);
+    border-radius: 6px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 500;
+    margin-right: 0.6rem;
+    transition: background 0.2s, color 0.2s;
+}
+
+.btn:hover { background: transparent; color: var(--accent); }
+
+.btn-outline {
+    background: transparent;
+    color: var(--accent);
+}
+
+.btn-outline:hover { background: var(--accent); color: #fff; }
+
+/* ---------- Footer ---------- */
+.footer {
+    padding-block: 2.5rem;
+    margin-top: 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 800px) {
+    .menu-toggle { display: block; }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.open { display: flex; }
+    .nav-links a { display: block; padding: 0.9rem 1.5rem; }
+
+    .about {
+        grid-template-columns: 1fr;
+        padding-block: 2.5rem 2rem;
+    }
+
+    .about-pic {
+        order: -1;
+        width: min(70%, 280px);
+        margin-inline: auto;
+    }
+
+    .cards { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+}
+
+
+/* ---------- Education & certificates ---------- */
+.edu h3 { font-size: 1.3rem; font-weight: 500; }
+.edu .meta { color: var(--accent); font-weight: 400; margin: 0.2rem 0 0.8rem; }
+.edu ul { list-style: disc; padding-left: 1.2rem; color: var(--muted); }
+.edu li + li { margin-top: 0.3rem; }
+
+.certs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.cert { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; padding-bottom: 1.1rem; }
+.cert strong { font-weight: 500; padding: 0.9rem 1.1rem 0.2rem; line-height: 1.35; }
+.cert span { color: var(--muted); font-size: 0.85rem; padding: 0 1.1rem; }
+.cert-img { display: block; aspect-ratio: 4 / 3; background: var(--chip); }
+.cert-img img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.2s; }
+.cert-img:hover img { transform: scale(1.03); }
+.cert-img.empty { display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 2.4rem; }
+
+.open-to { margin-top: 1.2rem; }
+
+@media (max-width: 800px) {
+    .certs { grid-template-columns: 1fr; }
+    .nav-links { flex-wrap: wrap; }
+}
+
+
+/* ---------- Inner pages ---------- */
+.page { padding-block: 3.5rem 2rem; }
+.page-title { font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 300; line-height: 1.1; }
+.page-title strong { font-weight: 700; }
+.page-sub { color: var(--muted); margin: 0.6rem 0 2.2rem; max-width: 60ch; }
+
+@media (max-width: 1000px) and (min-width: 801px) { .certs { grid-template-columns: repeat(2, 1fr); } }
+    </style>
 </head>
 <body>
 
@@ -18,8 +363,10 @@
         <nav class="nav container" aria-label="Main">
             <ul id="nav-links" class="nav-links">
                 <li><a href="#about" class="active">about</a></li>
+                <li><a href="#education">education</a></li>
                 <li><a href="#skills">skills</a></li>
                 <li><a href="#projects">projects</a></li>
+                <li><a href="#certificates">certificates</a></li>
                 <li><a href="#contact">contact</a></li>
                 <li><a href="https://github.com/sarahmohamedkhamis" target="_blank" rel="noopener">repositories</a></li>
             </ul>
@@ -34,19 +381,20 @@
 
     <main class="container">
 
-        <!-- About -->
+
         <section id="about" class="about">
             <div class="about-text">
                 <h1><strong>Sarah</strong> Mohamed</h1>
-                <p class="subtitle"><span>Frontend Developer</span>. Networking Student.</p>
+                <p class="subtitle"><span>Computer Engineering Student</span>. Cybersecurity &amp; Networking.</p>
 
-                <p>I am a student who builds clean, responsive websites with HTML, CSS and JavaScript, and who enjoys understanding how the networks behind them work.</p>
-                <p>On the web side, I focus on simple layouts that are easy to read and comfortable on every screen size. On the networking side, I design and test enterprise networks in Cisco Packet Tracer, including VLANs, DHCP and router-on-a-stick.</p>
-                <p>I am currently studying networking fundamentals and looking for internships and junior opportunities where I can keep learning and building.</p>
+                <p>I am a 3rd-year Systems and Computer Science Engineering student at Al-Azhar University, with a strong interest in cybersecurity, network security, backend development and software engineering.</p>
+                <p>I have hands-on experience in computer networks, network security, ethical hacking, Linux and Red Hat administration, and Python, gained through technical training, practical labs and projects. I also build web projects with HTML and CSS, including this portfolio and a responsive To-Do app.</p>
+                <p>I am currently developing my skills in cybersecurity, Python backend development, networking and application security, with the goal of building secure and reliable software systems.</p>
 
                 <div class="social">
                     <a href="https://github.com/sarahmohamedkhamis" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
                     <a href="https://www.linkedin.com/in/sarah-mohamed-ab59b92b4" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="https://tryhackme.com/p/saramohamedaboeldahab" target="_blank" rel="noopener" aria-label="TryHackMe"><i class="fa-solid fa-user-secret"></i></a>
                     <a href="mailto:saramohamedaboeldahab@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
                     <a href="tel:01100406207" aria-label="Phone"><i class="fa-solid fa-phone"></i></a>
                 </div>
@@ -57,26 +405,46 @@
             </div>
         </section>
 
-        <!-- Skills -->
-        <section id="skills" class="block">
-            <h2>Core Tools &amp; Technologies</h2>
-            <ul class="chips">
-                <li><i class="fa-brands fa-html5"></i> HTML5</li>
-                <li><i class="fa-brands fa-css3-alt"></i> CSS3</li>
-                <li><i class="fa-brands fa-js"></i> JavaScript</li>
-                <li><i class="fa-solid fa-mobile-screen"></i> Responsive Design</li>
-                <li><i class="fa-brands fa-git-alt"></i> Git &amp; GitHub</li>
-                <li><i class="fa-solid fa-network-wired"></i> Cisco Packet Tracer</li>
-                <li><i class="fa-solid fa-diagram-project"></i> VLANs</li>
-                <li><i class="fa-solid fa-server"></i> DHCP</li>
-                <li><i class="fa-solid fa-route"></i> Routing &amp; Switching</li>
+        <section id="education" class="block edu">
+            <h2>Education</h2>
+            <h3>Al-Azhar University</h3>
+            <p class="meta">Bachelor's, Systems and Computer Science Engineering &middot; Oct 2023 &ndash; Jun 2028</p>
+            <ul>
+                <li>Completed the Engineering Preparatory Year with a "Very Good" grade.</li>
+                <li>Achieved an "Excellent" overall grade in both the 1st and 2nd years.</li>
+                <li>Currently in the 3rd year of the Computer and Systems Engineering Department.</li>
             </ul>
         </section>
 
-        <!-- Projects -->
+        <section id="skills" class="block">
+            <h2>Core Tools &amp; Technologies</h2>
+            <ul class="chips">
+                <li><i class="fa-solid fa-network-wired"></i> Computer Networks</li>
+                <li><i class="fa-solid fa-diagram-project"></i> Cisco Packet Tracer</li>
+                <li><i class="fa-solid fa-shield-halved"></i> Network Security</li>
+                <li><i class="fa-solid fa-user-secret"></i> Ethical Hacking</li>
+                <li><i class="fa-brands fa-linux"></i> Linux / Red Hat</li>
+                <li><i class="fa-brands fa-python"></i> Python</li>
+                <li><i class="fa-brands fa-html5"></i> HTML5</li>
+                <li><i class="fa-brands fa-css3-alt"></i> CSS3</li>
+                <li><i class="fa-brands fa-js"></i> JavaScript</li>
+                <li><i class="fa-brands fa-git-alt"></i> Git &amp; GitHub</li>
+            </ul>
+        </section>
+
+    
         <section id="projects" class="block">
             <h2>Projects</h2>
             <div class="cards">
+                <article class="card">
+                    <h3>Cybersecurity Hands-on Practice</h3>
+                    <p>Practicing cybersecurity through hands-on labs and challenges on TryHackMe, applying concepts in networking, Linux, enumeration, web security and ethical hacking.</p>
+                    <ul class="chips small">
+                        <li>TryHackMe</li><li>Linux</li><li>Enumeration</li><li>Web security</li>
+                    </ul>
+                    <a class="more" href="https://tryhackme.com/p/saramohamedaboeldahab" target="_blank" rel="noopener">View my TryHackMe profile</a>
+                </article>
+
                 <article class="card">
                     <h3>Enterprise Branch Network</h3>
                     <p>A college project in Cisco Packet Tracer. One router and one switch serve three departments, each on its own VLAN, with DHCP and wireless access points.</p>
@@ -87,21 +455,88 @@
                 </article>
 
                 <article class="card">
-                    <h3>Personal Portfolio</h3>
-                    <p>This website. A responsive single-page portfolio built with plain HTML and CSS and published with GitHub Pages.</p>
+                    <h3>To-Do List App</h3>
+                    <p>A responsive to-do web application that saves tasks in the browser using local storage. Built in July 2025.</p>
                     <ul class="chips small">
-                        <li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li>
+                        <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Local Storage</li>
+                    </ul>
+                    <a class="more" href="https://sarahmohamedkhamis.github.io/TO-DO/" target="_blank" rel="noopener">View live demo</a>
+                </article>
+
+                <article class="card">
+                    <h3>Personal Portfolio</h3>
+                    <p>This website. A responsive single-page portfolio built with plain HTML, CSS and JavaScript and published with GitHub Pages.</p>
+                    <ul class="chips small">
+                        <li>HTML</li><li>CSS</li><li>GitHub Pages</li>
                     </ul>
                     <a class="more" href="https://github.com/sarahmohamedkhamis/portfolio" target="_blank" rel="noopener">View code</a>
                 </article>
             </div>
         </section>
 
-        <!-- Contact -->
+        <section id="certificates" class="block">
+            <h2>Certificates</h2>
+            <ul class="certs">
+                <li class="cert">
+                    <a class="cert-img" href="images/cert-cybersecurity-beginners.jpg" target="_blank" rel="noopener"><img src="images/cert-cybersecurity-beginners.jpg" alt="Cybersecurity For Beginners certificate" loading="lazy"></a>
+                    <strong>Cybersecurity For Beginners</strong>
+                    <span>MaharaTech - ITIMooca &middot; Sep 2026<br>35 hours &middot; 8 courses</span>
+                </li>
+                <li class="cert">
+                    <a class="cert-img" href="images/cert-huawei-hccda.jpg" target="_blank" rel="noopener"><img src="images/cert-huawei-hccda.jpg" alt="HCCDA-Tech Essentials Course certificate" loading="lazy"></a>
+                    <strong>HCCDA-Tech Essentials Course</strong>
+                    <span>Huawei &middot; Sep 2026</span>
+                </li>
+                <li class="cert">
+                    <a class="cert-img" href="images/cert-implementation-network-fundamentals.jpg" target="_blank" rel="noopener"><img src="images/cert-implementation-network-fundamentals.jpg" alt="Implementation of Computer Network Fundamentals certificate" loading="lazy"></a>
+                    <strong>Implementation of Computer Network Fundamentals</strong>
+                    <span>MaharaTech - ITIMooca &middot; Jul 2026</span>
+                </li>
+                <li class="cert">
+                    <a class="cert-img" href="images/cert-redhat-admin.jpg" target="_blank" rel="noopener"><img src="images/cert-redhat-admin.jpg" alt="Red Hat System Administration I certificate" loading="lazy"></a>
+                    <strong>Red Hat System Administration I</strong>
+                    <span>MaharaTech - ITIMooca &middot; Jul 2026</span>
+                </li>
+                <li class="cert">
+                    <a class="cert-img" href="images/cert-ethical-hacking.jpg" target="_blank" rel="noopener"><img src="images/cert-ethical-hacking.jpg" alt="Ethical Hacking certificate" loading="lazy"></a>
+                    <strong>Ethical Hacking</strong>
+                    <span>MaharaTech - ITIMooca &middot; Jul 2026</span>
+                </li>
+                <li class="cert">
+                    <a class="cert-img" href="images/cert-network-security.jpg" target="_blank" rel="noopener"><img src="images/cert-network-security.jpg" alt="Introduction to Network Security certificate" loading="lazy"></a>
+                    <strong>Introduction to Network Security</strong>
+                    <span>MaharaTech - ITIMooca &middot; Jul 2026</span>
+                </li>
+                <li class="cert">
+                    <a class="cert-img" href="images/cert-network-fundamentals.jpg" target="_blank" rel="noopener"><img src="images/cert-network-fundamentals.jpg" alt="Computer Network Fundamentals certificate" loading="lazy"></a>
+                    <strong>Computer Network Fundamentals</strong>
+                    <span>MaharaTech - ITIMooca &middot; Jul 2026</span>
+                </li>
+                <li class="cert">
+                    <a class="cert-img" href="images/cert-python-basics.jpg" target="_blank" rel="noopener"><img src="images/cert-python-basics.jpg" alt="Python Programming Basics certificate" loading="lazy"></a>
+                    <strong>Python Programming Basics</strong>
+                    <span>MaharaTech - ITIMooca &middot; Jul 2026</span>
+                </li>
+                <li class="cert">
+                    <a class="cert-img" href="images/cert-iti-web.jpg" target="_blank" rel="noopener"><img src="images/cert-iti-web.jpg" alt="Introduction to Web Technologies certificate" loading="lazy"></a>
+                    <strong>Introduction to Web Technologies</strong>
+                    <span>Information Technology Institute (ITI) &middot; Jul 2025<br>HTML, CSS, JavaScript, Bootstrap &middot; 60 hrs</span>
+                </li>
+            </ul>
+        </section>
+
         <section id="contact" class="block">
             <h2>Contact</h2>
-            <p class="contact-text">I'm open to internships, junior roles and collaborations. Send me a message and I'll reply as soon as I can.</p>
-            <p>
+            <p class="contact-text">I am actively looking for internship, trainee and junior opportunities in these areas:</p>
+            <ul class="chips small">
+                <li>Cybersecurity</li>
+                <li>SOC / Network Security</li>
+                <li>Ethical Hacking / Penetration Testing</li>
+                <li>Python Backend Development</li>
+                <li>Software Development</li>
+                <li>Mobile Application Development</li>
+            </ul>
+            <p class="open-to">
                 <a class="btn" href="mailto:saramohamedaboeldahab@gmail.com">Email me</a>
                 <a class="btn btn-outline" href="https://www.linkedin.com/in/sarah-mohamed-ab59b92b4" target="_blank" rel="noopener">LinkedIn</a>
             </p>
@@ -143,8 +578,7 @@
             })
         );
 
-        // highlight the current section in the menu
-        const sections = document.querySelectorAll('main section');
+        const sections = document.querySelectorAll('main section[id]');
         const navLinks = links.querySelectorAll('a[href^="#"]');
         const observer = new IntersectionObserver(entries => {
             entries.forEach(entry => {
